@@ -1,0 +1,61 @@
+# Proposal
+
+## What will (likely) be the title of your project?
+
+Cancer Gene Mutation Explorer
+
+## In just a sentence or two, summarize your project. (E.g., "A website that lets you buy and sell stocks.")
+
+the program will display where mutations occur and provide information about the differences between the two sequences.
+
+## In a paragraph or more, detail your project. What will your software do? What features will it have? How will it be executed?
+
+y program will allow users to enter two DNA sequences, one representing a normal DNA sequence and the other representing a potentially mutated sequence. The program will first check that both sequences contain valid DNA bases (A, T, C, and G). It will then compare the sequences to identify differences, display the location of each mutation, and calculate the total number of mutations.
+
+## If planning to combine 1051's final project with another course's final project, with which other course? And which aspect(s) of your proposed project would relate to 1051, and which aspect(s) would relate to the other course?
+
+TODO, if applicable Not applicable.
+
+## If planning to collaborate with 1 or 2 classmates for the final project, list their names, email addresses, and the names of their assigned TAs below.
+
+TODO, if applicable Not applicable.
+
+## In the world of software, most everything takes longer to implement than you expect. And so it's not uncommon to accomplish less in a fixed amount of time than you hope.
+
+### In a sentence (or list of features), define a GOOD outcome for your final project. I.e., what WILL you accomplish no matter what?
+
+Allow users to enter two DNA sequences of equal length.
+
+Validate that the sequences contain only A, T, C, and G.
+
+Compare the sequences and identify the locations of substitutions.
+
+Display the total number of mutations.
+
+### In a sentence (or list of features), define a BETTER outcome for your final project. I.e., what do you THINK you can accomplish before the final project's deadline?
+
+Accomplish everything listed in the GOOD outcome.
+
+Identify substitutions, insertions, and deletions in simple cases.
+
+Calculate the percentage of differences between the sequences.
+
+Allow users to compare multiple sequences without restarting the program.
+
+
+
+### In a sentence (or list of features), define a BEST outcome for your final project. I.e., what do you HOPE to accomplish before the final project's deadline?
+
+Accomplish everything listed in the GOOD and BETTER outcomes.
+
+Translate DNA coding sequences into amino acid sequences.
+
+Identify whether a mutation changes the amino acid sequence.
+
+Include examples of mutations found in cancer-related genes.
+
+Provide a clear and organized summary of the results.
+
+## In a paragraph or more, outline your next steps. What new skills will you need to acquire? What topics will you need to research? If working with one of two classmates, who will do what?
+
+My next steps are to begin developing the program by separating it into smaller functions. I will start with input validation and then work on comparing DNA sequences and identifying mutations. I plan to use concepts that I have learned throughout this course, including strings, loops, conditional statements, dictionaries, functions, and regular expressions.
