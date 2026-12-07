@@ -86,5 +86,5 @@ Disclaimer
 This program is intended for educational purposes only and should not be used for medical diagnosis. Sequence alignment is approximate.
 
 Video Demonstration
-
-Video link coming soon.
+https://youtu.be/8ilcerJPzhU 
+](https://youtu.be/8ilcerJPzhU)
