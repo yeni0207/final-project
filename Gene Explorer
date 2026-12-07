@@ -1,0 +1,134 @@
+"""Educational DNA mutation explorer. Uses coding DNA, not clinical data."""
+from difflib import SequenceMatcher
+
+# Standard genetic code, in T, C, A, G order for each codon position.
+BASES = 'TCAG'
+AMINO_ACIDS = ('Phe Phe Leu Leu Ser Ser Ser Ser Tyr Tyr Stop Stop Cys Cys Stop Trp '
+               'Leu Leu Leu Leu Pro Pro Pro Pro His His Gln Gln Arg Arg Arg Arg '
+               'Ile Ile Ile Met Thr Thr Thr Thr Asn Asn Lys Lys Ser Ser Arg Arg '
+               'Val Val Val Val Ala Ala Ala Ala Asp Asp Glu Glu Gly Gly Gly Gly').split()
+CODONS = dict(zip([a+b+c for a in BASES for b in BASES for c in BASES], AMINO_ACIDS))
+
+
+def valid_dna(dna):
+    return bool(dna) and all(base in 'ATCG' for base in dna)
+
+
+def get_dna(prompt):
+    while True:
+        dna = input(prompt).strip().upper()
+        if valid_dna(dna):
+            return dna
+        print('Please enter a nonempty sequence containing only A, T, C and G.')
+
+
+def transcribe(dna):
+    return dna.replace('T', 'U')
+
+
+def translate(dna):
+    protein = []
+    for i in range(0, len(dna)-2, 3):
+        amino = CODONS[dna[i:i+3]]
+        protein.append(amino)
+        if amino == 'Stop':
+            break
+return protein
+
+
+def compare_dna(normal, mutated):
+    # Align matching blocks; pair unmatched bases as substitutions where possible.
+    if len(normal) == len(mutated):
+        changes = [('Substitution', i+1, a, b)
+                   for i, (a, b) in enumerate(zip(normal, mutated)) if a != b]
+        return changes, len(normal)-len(changes)
+    changes = []
+    matches = 0
+    for tag, a, b, c, d in SequenceMatcher(None, normal, mutated, autojunk=False).get_opcodes():
+        if tag == 'equal':
+            matches += b-a
+            continue
+        paired = min(b-a, d-c)
+        for k in range(paired):
+            changes.append(('Substitution', a+k+1, normal[a+k], mutated[c+k]))
+        for k in range(paired, b-a):
+            changes.append(('Deletion', a+k+1, normal[a+k], '-'))
+        for k in range(paired, d-c):
+            changes.append(('Insertion', a+paired, '-', mutated[c+k]))
+    return changes, matches
+
+
+def mutation_effect(normal, mutated, changes):
+    if not changes:
+        return 'No change'
+    if (len(mutated)-len(normal)) % 3:
+        return 'Net length change is consistent with a frameshift'
+    if len(normal) % 3 or len(mutated) % 3:
+        return 'Not classified: incomplete codons'
+if any(change[0] != 'Substitution' for change in changes):
+        if (len(mutated)-len(normal)) % 3:
+            return 'Net length change is consistent with a frameshift'
+        return 'Insertion/deletion: inspect reading frame and alignment'
+    if len(changes) != 1:
+        return 'Multiple substitutions: compare translated sequences'
+    i = (changes[0][1]-1)//3*3
+    old = CODONS[normal[i:i+3]]
+    new = CODONS[mutated[i:i+3]]
+    if old == new:
+        return 'Silent (synonymous)'
+    if new == 'Stop':
+        return 'Nonsense (stop gained)'
+    if old == 'Stop':
+        return 'Stop lost'
+    return 'Missense'
+
+
+def analyze(normal, mutated):
+    changes, matches = compare_dna(normal, mutated)
+    columns = matches + len(changes)
+    print('\n--- ANALYSIS RESULTS ---')
+    print('Normal DNA: ', normal)
+    print('Mutated DNA:', mutated)
+    for kind, pos, old, new in changes:
+        if kind == 'Insertion':
+            print(f'{kind} after reference position {pos}: {new}')
+        else:
+            print(f'{kind} at reference position {pos}: {old} -> {new}')
+    if not changes:
+ print('No mutations detected.')
+    print('Total changed bases:', len(changes))
+    print(f'Sequence similarity: {100*matches/columns:.2f}%')
+    print('Normal mRNA: ', transcribe(normal))
+    print('Mutated mRNA:', transcribe(mutated))
+    print('Normal protein: ', '-'.join(translate(normal)))
+    print('Mutated protein:', '-'.join(translate(mutated)))
+    print('Mutation effect:', mutation_effect(normal, mutated, changes))
+    print('Translation assumes coding DNA starts in frame; incomplete codons are ignored.')
+    print('Alignment is approximate. Educational use only, not a cancer diagnosis.')
+
+
+def main():
+    while True:
+        print('\n=== CANCER GENE MUTATION EXPLORER ===')
+        print('1. Analyze your own DNA\n2. Explore KRAS G12D\n3. Learn about mutations\n4. Exit')
+        choice = input('Select an option: ').strip()
+        if choice == '1':
+            print('Enter coding DNA (5 prime to 3 prime), starting at a codon boundary.')
+            analyze(get_dna('Normal DNA: '), get_dna('Mutated DNA: '))
+        elif choice == '2':
+            print('KRAS G12D: codon 12 changes from GGT to GAT (Gly to Asp).')
+            print('Positions below are local to the example codon.')
+            analyze('GGT', 'GAT')
+        elif choice == '3':
+            print('Substitution: a base is replaced. Insertion: a base is added.')
+            print('Deletion: a base is removed. Silent: same amino acid.')
+            print('Missense: different amino acid. Nonsense: a stop codon is gained.')
+        elif choice == '4':
+            print('Thank you for exploring genetics!')
+            break
+else:
+            print('Please select 1, 2, 3 or 4.')
+
+
+if __name__ == '__main__':
+    main()
