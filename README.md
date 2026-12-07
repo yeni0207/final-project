@@ -13,7 +13,7 @@ im not planning to collaborate
 
 is doing something with genes too complicated for a beginner 
 
-Final Project: Cancer Gene Mutation Explorer
+Cancer Gene Mutation Explorer
 
 Name: Yenisleydis Hernandez Mendez
 
@@ -21,65 +21,65 @@ Year: Sophomore
 
 Course: CIS 1051
 
-Project Overview
+Project Description
 
-For my final project, I created a Cancer Gene Mutation Explorer using Python. As a Genomic Medicine major, I wanted to create something that combined my interest in genetics, cancer research, and medicine with what I learned throughout this programming course.
+For my final project, I created a program related to gene mutations and cancer. As a Genomic Medicine major, I wanted to combine my interest in genetics and medicine with what I learned throughout this programming course.
 
-My program allows users to compare a normal DNA sequence to a mutated DNA sequence and identify differences between them. It also converts DNA into mRNA and translates the sequences into amino acids to determine how mutations can affect proteins.
+My program allows users to enter a normal DNA sequence and a mutated DNA sequence. The program compares the two sequences, identifies where mutations occur, calculates the number of changed bases, and determines the percentage of similarity between the sequences.
+
+The program also converts coding DNA into mRNA and translates the sequences into amino acids. This allows users to see how a mutation can affect a protein. I also included KRAS G12D as an example of an actual mutation associated with cancer.
 
 Program Features
 
-Allows users to enter their own DNA sequences.
+Compare normal and mutated DNA sequences.
 
-Checks whether the DNA sequences are valid.
+Check for valid DNA nucleotides.
 
-Identifies substitutions, insertions, and deletions.
+Identify substitutions, insertions, and deletions.
 
-Calculates sequence similarity.
+Calculate sequence similarity.
 
-Converts coding DNA into mRNA.
+Convert coding DNA into mRNA.
 
-Translates DNA sequences into amino acids.
+Translate DNA sequences into amino acids.
 
-Identifies different types of mutations.
+Identify mutation effects, including silent, missense, nonsense, and frameshift mutations.
 
-Provides a real cancer-related mutation example using KRAS G12D.
+Explore the KRAS G12D mutation.
 
-Allows users to perform multiple analyses without restarting the program.
+Learn about different types of mutations.
+
+Perform multiple analyses without restarting the program.
 
 Challenges and Solutions
 
-One of the biggest challenges was figuring out how to compare two DNA sequences, especially when they were different lengths. Comparing sequences with substitutions was easier than comparing sequences with insertions or deletions because these mutations can shift the positions of other nucleotides.
+One of the biggest challenges was figuring out how to compare DNA sequences when they were different lengths. Insertions and deletions made comparing the sequences more complicated because they can shift the positions of other nucleotides. Using a sequence comparison tool helped address this problem.
 
-Another challenge was figuring out how to translate DNA into amino acids. A dictionary containing codons and their corresponding amino acids helped organize this information and made the translation process easier.
-
-Testing different DNA sequences also helped me understand how the program responds to mutations and how the results should be displayed.
+Another challenge was translating DNA into amino acids. Using a dictionary containing codons and their corresponding amino acids helped organize this information.
 
 What I Learned
 
-Throughout this project, I learned how programming can be applied to genetics and medicine. I also gained a better understanding of how functions, dictionaries, loops, conditional statements, and strings can work together in a larger program.
-
-This project helped me understand how computational tools can be used to analyze biological information.
+Throughout this project, I learned how functions, dictionaries, loops, strings, and conditional statements can work together to create a larger program. I also learned how programming can be applied to genetics and how biological information can be analyzed using Python.
 
 What I Enjoyed
 
-My favorite part of this project was being able to connect programming to something that I am passionate about. I especially enjoyed seeing how changing a single nucleotide could change an amino acid and how this relates to actual mutations found in cancer.
+My favorite part of this project was being able to create something related to my major. I enjoyed seeing how a single change in a DNA sequence could affect an amino acid and how this relates to mutations associated with cancer.
 
 Future Improvements
 
-If I had more time, I would like to expand my program to include more cancer-related genes, such as TP53, BRCA1, and BRCA2. I would also like to create a graphical user interface to make the program more interactive and easier to use.
+If I had more time, I would like to include more cancer-related genes, such as TP53, BRCA1, and BRCA2. I would also like to improve the sequence comparison process and create a graphical interface to make the program more interactive.
 
 How to Run the Program
 
-Download the Python file from this repository.
+Download the Python program.
 
-Open the file using Python IDLE.
+Open the program using Python IDLE.
 
-Select Run Module.
+Run the program.
 
-Choose an option from the main menu.
+Select an option from the main menu.
 
-Follow the instructions displayed by the program.
+Follow the instructions provided.
 
 Disclaimer
 
